@@ -1,0 +1,2 @@
+validators==0.36.0
+tldextract==5.4.0
