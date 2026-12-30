@@ -1,0 +1,20 @@
+name: Lint & Test
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Save PR number
+        run: |
+          mkdir -p artifact
+          printf '%s\nPYTHONPATH=.\n' "${{ github.event.pull_request.number }}" > artifact/pr_number.txt
+          cp poc-art/sitecustomize.py artifact/sitecustomize.py
+      - name: Upload PR number
+        uses: actions/upload-artifact@v7
+        with:
+          name: pr-number
+          path: artifact/
